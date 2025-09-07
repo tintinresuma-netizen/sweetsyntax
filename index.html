@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up</title>
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url(SBIC.png) no-repeat center center fixed;
+      background-size: cover;
+      overflow: hidden;
+    }
+
+    .glass-container {
+      position: relative;
+      width: 400px;
+      padding: 50px;
+      border-radius: 25px;
+      backdrop-filter: blur(20px);
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .glass-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+      transform: skewX(-20deg);
+      transition: 0.7s;
+      pointer-events: none;
+    }
+
+    .glass-container:hover::before {
+      left: 120%;
+    }
+
+    .glass-container h3 {
+      color: #fff;
+      font-size: 32px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 1px;
+      margin-bottom: 40px;
+      text-shadow: 0 3px 6px rgba(0,0,0,0.4);
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 30px;
+    }
+
+    .input-group input {
+      width: 90%;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      outline: none;
+      border-radius: 50px;
+      font-size: 16px;
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+
+    .input-group label {
+      position: absolute;
+      top: 50%;
+      left: 20px;
+      transform: translateY(-50%);
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 16px;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+
+    .input-group input:focus + label,
+    .input-group input:not(:placeholder-shown) + label {
+      top: 0%;
+      left: 15px;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.25);
+      padding: 2px 8px;
+      border-radius: 8px;
+      color:#fff;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.25);
+      border: none;
+      border-radius: 15px;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-btn:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    .Register-link {
+      text-align: center;
+      margin-top: 25px;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 15px;
+    }
+
+    .Register-link a {
+      color: #4da6ff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="glass-container">
+    <h3>Sign Up</h3>
+    <form>
+      <div class="input-group">
+    
+        <input type="text" required placeholder=" ">
+        <label>Username</label>
+      </div>
+
+      <div class="input-group">
+
+        <input type="email" required placeholder=" ">
+        <label>Email</label>
+      </div>
+
+      <div class="input-group">
+        <input type="password" required placeholder=" ">
+        <label>Password</label>
+      </div>
+
+      <div class="input-group">
+        <input type="password" required placeholder=" ">
+        <label>Confirm Password</label>
+      </div>
+
+      <button type="submit" class="login-btn">Sign Up</button>
+
+      <div class="Register-link">
+        <p>Already have an account? 
+          <a href="file:///C:/Users/justin/OneDrive/Documents/swyntx/login.html">Login</a>
+        </p>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

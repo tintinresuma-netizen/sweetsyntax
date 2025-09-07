@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Syntax Homepage</title>
+  <link rel="stylesheet" href="Design.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: url(SBIC.png) no-repeat center center fixed;
+      background-size: cover;
+      backdrop-filter: blur(6px);
+      color: white;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+      overflow-x: hidden;
+      padding: 20px 0;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .fade-out {
+      animation: fadeOut 1s forwards;
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        transform: scale(1.05);
+      }
+    }
+
+    .container {
+      text-align: center;
+      width: 100%;
+      max-width: 1200px;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+  
+    .glass-box {
+      position: relative;
+      background: rgba(255, 255, 255, 0.163);
+      border: 2px solid rgba(255, 255, 255, 0.436);
+      border-radius: 25px;
+      backdrop-filter: blur(30px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .glass-box::before,
+    .banner::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+      transform: skewX(-20deg);
+      transition: 0.7s;
+      pointer-events: none;
+    }
+    
+    .glass-box:hover::before,
+    .banner:hover::after {
+      left: 120%;
+    }
+
+    .banner {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto 40px auto;
+      border-radius: 25px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: 0.4s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    
+    .banner img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.8);
+      transition: 0.4s ease;
+    }
+    
+    .banner:hover img {
+      filter: brightness(1);
+      transform: scale(1.05);
+    }
+    
+    .banner-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: white;
+      text-shadow: 0 4px 8px rgba(0,0,0,0.5);
+    }
+
+    .banner-text h1 {
+      font-size: 3rem;
+      margin: 0;
+    }
+
+    .banner-text p {
+      font-size: 1.3rem;
+      margin-top: 10px;
+    }
+
+    .logout-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      background: rgba(255, 255, 255, 0);
+      backdrop-filter: blur(15px);
+      cursor: pointer;
+      font-size: 22px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.4s ease;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.507);
+      background-clip: padding-box;
+    }
+
+
+        @keyframes glowSpin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .logout-btn {
+            position: absolute;
+            z-index: 1;
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            background-color: #1a1a1a;
+            color: white;
+            font-size: 1.25rem; 
+            font-weight: 700; 
+            overflow: hidden; 
+            cursor: pointer;
+            transition: transform 0.3s ease-in-out;
+            box-shadow: 0 0 15px rgba(255, 64, 0, 0.4);
+        }
+        
+       
+        .logout-btn::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150%;
+            height: 150%;
+            background: conic-gradient(#ff0022, #ff4000, #ffffff, #ff4000, #ff0022);
+            border-radius: 50%;
+            z-index: -1;
+            animation: glowSpin 4s linear infinite;
+        }
+        
+        .logout-btn:hover {
+            transform: scale(1.05);
+        }
+
+    .logout-btn:hover {
+      transform: scale(1.15) rotate(10deg);
+      box-shadow: 0 0 25px rgb(255, 255, 255);
+      background: rgba(255, 255, 255, 0);
+    }
+
+    .logout-btn:active {
+      transform: scale(0.95);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+    }
+
+    @keyframes glowSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .team {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .member {
+      width: 250px;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .member:hover {
+      transform: translateY(-10px);
+    }
+
+    .img-wrapper {
+      position: relative;
+      height: 150px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .img-wrapper img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.6);
+      transform: translateY(100%);
+      opacity: 0;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+
+    .member:hover .img-wrapper img {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .role {
+      font-size: 0.9rem;
+      color: #ffbfd4;
+      text-shadow: 0 4px 4px rgba(129, 0, 36, 0.644);
+      font-weight: bold;
+      margin-bottom: 5px;
+      opacity: 0; 
+      transition: opacity 0.5s ease; 
+    }
+
+    .member:hover .role {
+      opacity: 1; 
+    }
+
+    .member h3 {
+      margin: 5px 0 5px 0;
+      color: white;
+    }
+
+    .course {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 10px;
+    }
+
+    .intro {
+      margin-top: 15px;
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 10px;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .reflection {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 20px;
+      border-radius: 20px;
+    }
+
+    footer {
+      margin-top: 50px;
+      padding: 15px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.8);
+    }
+  </style>
+</head>
+<body>
+
+<button class="logout-btn" onclick="window.location.href='login.html'">
+  &#x23FB;
+</button>
+
+<div class="container">
+  <div class="banner" onclick="goToIntro()">
+    <img src="strawbanner.jpg" alt="Strawberry Banner">
+    <div class="banner-text">
+      <h1>Sweet Syntax</h1>
+      <p>A scoop of creativity, a dash of code.</p>
+    </div>
+  </div>
+
+  <section class="team">
+    <div class="member glass-box">
+      <div class="img-wrapper">
+        <img src="tintin.jpg" alt="Justin">
+      </div>
+      <p class="role">Front-End Designer</p>
+      <h3>Justin Mark Resuma</h3>
+      <p class="course">BSIT 3D</p>
+      <div class="intro">I love turning creative ideas into websites and learning new tech skills.</div>
+    </div>
+
+    <div class="member glass-box">
+      <div class="img-wrapper">
+        <img src="krisi.jpg" alt="Mary">
+      </div>
+      <p class="role">Project Lead</p>
+      <h3>Mary Kris Nochebuena</h3>
+      <p class="course">BSIT 3D</p>
+      <div class="intro">I enjoy leading projects and making sure everything comes together smoothly.</div>
+    </div>
+
+    <div class="member glass-box">
+      <div class="img-wrapper">
+        <img src="tonipitik.png" alt="Anthony">
+      </div>
+      <p class="role">CSS Specialist</p>
+      <h3>Anthony Ray Segador</h3>
+      <p class="course">BSIT 3D</p>
+      <div class="intro">I like making websites look modern, stylish, and user-friendly with CSS.</div>
+    </div>
+  </section>
+
+  <section class="reflection glass-box">
+    <h2>Learning Reflection</h2>
+    <p>
+      We discovered how HTML provides the perfect foundation, while CSS allows us to bring our creative vision to life. 
+      jQuery was a game-changer, helping us add dynamic functionality with fewer lines of code. 
+      Overall, we learned how each technology works together to make our project more interactive and creative.
+    </p>
+  </section>
+</div>
+
+<footer>
+  Made by Sweet Syntax
+</footer>
+
+<script>
+  function goToIntro() {
+    document.body.classList.add("fade-out");
+    setTimeout(() => {
+      window.location.href = "intro.html";
+    }, 1000);
+  }
+</script>
+
+</body>
+</html>
